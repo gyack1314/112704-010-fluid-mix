@@ -1,0 +1,350 @@
+{
+  "inventory": {
+    "tank": {
+      "T1": {
+        "volume_l": 200,
+        "ports": [
+          "out",
+          "return"
+        ],
+        "machines": [
+          "k1",
+          "k2"
+        ]
+      },
+      "T2": {
+        "volume_l": 120,
+        "ports": [
+          "out"
+        ],
+        "machines": [
+          "k3"
+        ]
+      }
+    },
+    "liquids": {
+      "alpha": {
+        "mix_min": 5
+      },
+      "beta": {
+        "mix_min": 7
+      }
+    },
+    "machine_limits": {
+      "k1": {
+        "alpha": [
+          4,
+          6
+        ],
+        "beta": [
+          5,
+          7
+        ]
+      },
+      "k2": {
+        "alpha": [
+          5,
+          6
+        ],
+        "beta": [
+          6,
+          8
+        ]
+      },
+      "k3": {
+        "alpha": [
+          3,
+          5
+        ]
+      }
+    },
+    "calibrations": {
+      "ca1": {
+        "until": 24,
+        "source": "probe"
+      },
+      "cb1": {
+        "until": 30,
+        "source": "probe"
+      },
+      "hand5": {
+        "until": 24,
+        "source": "field"
+      }
+    }
+  },
+  "events": [
+    [
+      0,
+      "plc",
+      "adopted",
+      {
+        "tank": "T1",
+        "liquid": "alpha",
+        "report_rev": 1,
+        "effective": 0
+      }
+    ],
+    [
+      0,
+      "plc",
+      "adopted",
+      {
+        "tank": "T2",
+        "liquid": "alpha",
+        "report_rev": 1,
+        "effective": 0
+      }
+    ],
+    [
+      1,
+      "pump",
+      "state",
+      {
+        "tank": "T1",
+        "on": true,
+        "at": 1
+      }
+    ],
+    [
+      2,
+      "probe",
+      "reading",
+      {
+        "tank": "T1",
+        "port": "out",
+        "cal": "ca1",
+        "interval": [
+          1,
+          2
+        ],
+        "pct": [
+          2.9,
+          3.2
+        ],
+        "foam": true
+      }
+    ],
+    [
+      4,
+      "probe",
+      "clean",
+      {
+        "tank": "T1",
+        "port": "out",
+        "cal": "ca1",
+        "at": 4,
+        "passed": true
+      }
+    ],
+    [
+      5,
+      "probe",
+      "disconnect",
+      {}
+    ],
+    [
+      6,
+      "field",
+      "reading",
+      {
+        "tank": "T1",
+        "port": "return",
+        "cal": "hand5",
+        "interval": [
+          5,
+          6
+        ],
+        "pct": [
+          3.8,
+          4.1
+        ],
+        "foam": false
+      }
+    ],
+    [
+      6,
+      "probe",
+      "reading",
+      {
+        "tank": "T2",
+        "port": "out",
+        "cal": "cb1",
+        "interval": [
+          4,
+          6
+        ],
+        "pct": [
+          3.9,
+          4.1
+        ],
+        "foam": false
+      }
+    ],
+    [
+      7,
+      "desk",
+      "dose",
+      {
+        "tank": "T1",
+        "job": "mix1",
+        "liters": 3,
+        "liquid": "alpha"
+      }
+    ],
+    [
+      8,
+      "valve",
+      "position",
+      {
+        "tank": "T1",
+        "job": "mix1",
+        "state": "open",
+        "at": 8
+      }
+    ],
+    [
+      9,
+      "desk",
+      "withdraw",
+      {
+        "job": "mix1",
+        "reason": "准备换型"
+      }
+    ],
+    [
+      10,
+      "pump",
+      "state",
+      {
+        "tank": "T1",
+        "on": false,
+        "at": 10
+      }
+    ],
+    [
+      11,
+      "desk",
+      "recipe",
+      {
+        "tank": "T1",
+        "liquid": "beta",
+        "report_rev": 2
+      }
+    ],
+    [
+      12,
+      "desk",
+      "start",
+      {
+        "machine": "k2",
+        "request": "ready2"
+      }
+    ],
+    [
+      13,
+      "valve",
+      "addition",
+      {
+        "tank": "T1",
+        "job": "mix1",
+        "applied_l": [
+          2.2,
+          2.5
+        ],
+        "interval": [
+          8,
+          10
+        ],
+        "state": "closed"
+      }
+    ],
+    [
+      14,
+      "pump",
+      "state",
+      {
+        "tank": "T1",
+        "on": true,
+        "at": 14
+      }
+    ],
+    [
+      15,
+      "plc",
+      "adopted",
+      {
+        "tank": "T1",
+        "liquid": "beta",
+        "report_rev": 2,
+        "effective": 14
+      }
+    ],
+    [
+      16,
+      "field",
+      "reading",
+      {
+        "tank": "T1",
+        "port": "out",
+        "cal": "hand5",
+        "interval": [
+          15,
+          16
+        ],
+        "pct": [
+          6.4,
+          6.8
+        ],
+        "foam": false
+      }
+    ],
+    [
+      17,
+      "desk",
+      "dose",
+      {
+        "tank": "T2",
+        "job": "mix-other",
+        "liters": 1,
+        "liquid": "alpha"
+      }
+    ],
+    [
+      22,
+      "field",
+      "reading",
+      {
+        "tank": "T1",
+        "port": "return",
+        "cal": "hand5",
+        "interval": [
+          21,
+          22
+        ],
+        "pct": [
+          4.8,
+          5.2
+        ],
+        "foam": false
+      }
+    ],
+    [
+      23,
+      "desk",
+      "inspect",
+      {
+        "tanks": [
+          "T1",
+          "T2"
+        ],
+        "requests": [
+          "ready2"
+        ],
+        "jobs": [
+          "mix1"
+        ]
+      }
+    ]
+  ]
+}
